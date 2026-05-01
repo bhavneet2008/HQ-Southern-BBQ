@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HQ Southern BBQ — Real Smoke. Real Flavor. | Wyoming</title>
+<meta name="description" content="Authentic slow-smoked Southern BBQ in Wyoming. Dine-in, takeout, and catering. Open daily 11am–9pm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0a0a0a;
+  --black2:#111111;
+  --black3:#161616;
+  --orange:#c94a1a;
+  --orange2:#e05a22;
+  --orange3:#f07040;
+  --white:#ffffff;
+  --muted:rgba(255,255,255,0.5);
+  --muted2:rgba(255,255,255,0.25);
+  --border:rgba(255,255,255,0.08);
+  --border-o:rgba(201,74,26,0.3);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Barlow',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--black);}
+::-webkit-scrollbar-thumb{background:var(--orange);}
+
+/* NAV */
+nav{
+  position:fixed;top:0;width:100%;z-index:999;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 6%;height:68px;
+  transition:background 0.4s,border-color 0.4s;
+}
+nav.scrolled{background:rgba(10,10,10,0.97);border-bottom:1px solid var(--border);backdrop-filter:blur(12px);}
+.logo{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.25rem;font-weight:700;letter-spacing:1px;
+  text-decoration:none;color:white;
+  display:flex;align-items:center;gap:0.3rem;
+}
+.logo-hq{color:white;}
+.logo-southern{color:var(--orange);font-weight:600;}
+.logo-bbq{color:white;font-weight:700;}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{
+  text-decoration:none;color:var(--muted);
+  font-size:0.72rem;letter-spacing:2.5px;text-transform:uppercase;
+  font-weight:500;transition:color 0.2s;
+}
+.nav-links a:hover{color:white;}
+.nav-cta{
+  background:var(--orange);color:white;
+  padding:10px 22px;text-decoration:none;
+  font-size:0.72rem;letter-spacing:1.5px;text-transform:uppercase;
+  font-weight:600;border-radius:50px;transition:background 0.2s;
+}
+.nav-cta:hover{background:var(--orange2);}
+
+/* HERO */
+.hero{
+  height:100vh;min-height:650px;
+  position:relative;display:flex;align-items:center;justify-content:center;
+  text-align:center;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=2000&q=90') center/cover no-repeat;
+  transform:scale(1.05);animation:zoomIn 8s ease forwards;
+}
+@keyframes zoomIn{to{transform:scale(1);}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(5,5,5,0.55),rgba(5,5,5,0.75));}
+.hero-content{position:relative;z-index:2;max-width:900px;padding:0 2rem;}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:1rem;
+  font-size:0.65rem;letter-spacing:4px;text-transform:uppercase;
+  color:var(--orange2);font-weight:500;margin-bottom:1.5rem;
+  animation:fadeUp 0.9s 0.3s both;
+}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';width:32px;height:1px;background:var(--orange2);opacity:0.7;}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(4rem,10vw,8rem);
+  line-height:0.95;font-weight:900;font-style:italic;
+  margin-bottom:1.5rem;
+  animation:fadeUp 0.9s 0.5s both;
+}
+.hero h1 span{color:var(--orange);}
+.hero-sub{
+  color:rgba(255,255,255,0.65);font-size:1rem;
+  font-weight:300;line-height:1.8;max-width:500px;margin:0 auto 2.5rem;
+  animation:fadeUp 0.9s 0.7s both;
+}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.9s 0.9s both;}
+.btn-w{
+  border:1.5px solid rgba(255,255,255,0.5);color:white;
+  padding:13px 32px;text-decoration:none;
+  font-size:0.7rem;letter-spacing:2.5px;text-transform:uppercase;font-weight:600;
+  border-radius:50px;transition:all 0.2s;
+}
+.btn-w:hover{border-color:white;background:rgba(255,255,255,0.08);}
+.btn-o{
+  background:var(--orange);color:white;
+  padding:13px 32px;text-decoration:none;
+  font-size:0.7rem;letter-spacing:2.5px;text-transform:uppercase;font-weight:600;
+  border-radius:50px;transition:background 0.2s;
+}
+.btn-o:hover{background:var(--orange2);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+/* ABOUT */
+.about{background:var(--black);padding:8rem 6%;}
+.about-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:7rem;align-items:center;}
+.eyebrow{
+  display:flex;align-items:center;gap:0.8rem;
+  font-size:0.62rem;letter-spacing:3.5px;text-transform:uppercase;
+  color:var(--orange);font-weight:600;margin-bottom:1.2rem;
+}
+.eyebrow::before{content:'';width:28px;height:1.5px;background:var(--orange);}
+.about h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.5rem,4.5vw,3.8rem);
+  font-weight:700;line-height:1.1;margin-bottom:2rem;
+}
+.about h2 span{color:var(--orange);font-style:italic;}
+.about p{color:var(--muted);line-height:1.95;font-size:0.92rem;font-weight:300;margin-bottom:1.2rem;}
+.stats{display:flex;gap:3rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border);}
+.stat-n{
+  font-family:'Playfair Display',serif;
+  font-size:2.2rem;font-weight:700;color:var(--orange);display:block;font-style:italic;
+}
+.stat-l{font-size:0.72rem;color:var(--muted);font-weight:400;letter-spacing:0.5px;}
+.about-img-wrap{position:relative;}
+.about-img-main{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;}
+.about-img-badge{
+  position:absolute;bottom:-2rem;left:-2rem;
+  width:130px;height:130px;
+  background:var(--black);border:1px solid var(--border-o);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+}
+.badge-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--orange);font-style:italic;}
+.badge-txt{font-size:0.55rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);text-align:center;line-height:1.5;}
+
+/* MENU */
+.menu{background:var(--black2);padding:8rem 6%;}
+.menu-head{text-align:center;margin-bottom:4rem;}
+.menu-head-eyebrow{
+  display:inline-flex;align-items:center;gap:1rem;
+  font-size:0.62rem;letter-spacing:4px;text-transform:uppercase;
+  color:var(--orange);font-weight:600;margin-bottom:1.2rem;
+}
+.menu-head-eyebrow::before,.menu-head-eyebrow::after{content:'';width:32px;height:1.5px;background:var(--orange);opacity:0.7;}
+.menu-head h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3rem,6vw,5.5rem);
+  font-weight:900;line-height:1;
+}
+.menu-head h2 span{color:var(--orange);font-style:italic;}
+.menu-tabs{display:flex;justify-content:center;gap:0.6rem;margin-bottom:4rem;flex-wrap:wrap;}
+.tab{
+  padding:10px 24px;border:1.5px solid var(--border);
+  background:transparent;color:var(--muted);
+  font-family:'Barlow',sans-serif;
+  font-size:0.65rem;letter-spacing:2.5px;text-transform:uppercase;font-weight:600;
+  cursor:pointer;border-radius:50px;transition:all 0.2s;
+}
+.tab span{color:var(--orange);margin-right:6px;font-size:0.6rem;}
+.tab.active,.tab:hover{background:var(--orange);color:white;border-color:var(--orange);}
+.menu-panel{display:none;max-width:900px;margin:0 auto;}
+.menu-panel.active{display:block;}
+.mitem{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:1.5rem 0;border-bottom:1px solid var(--border);gap:2rem;
+}
+.mitem:last-child{border-bottom:none;}
+.mi-num{font-size:0.65rem;color:var(--orange);font-weight:600;margin-right:1rem;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;}
+.mi-left{flex:1;display:flex;align-items:baseline;}
+.mi-info{flex:1;}
+.mi-name{font-size:1.05rem;font-weight:600;color:white;margin-bottom:4px;letter-spacing:0.3px;}
+.mi-desc{font-size:0.78rem;color:var(--muted);font-weight:300;}
+.mi-price{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--orange);font-style:italic;font-weight:700;white-space:nowrap;}
+
+/* CATERING */
+.catering{background:var(--black3);padding:8rem 6%;}
+.catering-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;}
+.cat-left h2{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5vw,4.5rem);font-weight:900;line-height:1.0;margin-bottom:1.5rem;}
+.cat-left h2 span{color:var(--orange);font-style:italic;}
+.cat-left p{color:var(--muted);line-height:1.95;font-size:0.92rem;font-weight:300;margin-bottom:2rem;}
+.cat-items{display:flex;flex-direction:column;gap:1rem;margin-bottom:2.5rem;}
+.cat-item{display:flex;align-items:flex-start;gap:1rem;}
+.cat-icon{
+  width:42px;height:42px;border-radius:8px;
+  background:rgba(201,74,26,0.15);border:1px solid var(--border-o);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;
+}
+.cat-item-name{font-size:0.92rem;font-weight:600;color:white;margin-bottom:3px;}
+.cat-item-desc{font-size:0.78rem;color:var(--muted);font-weight:300;}
+.cat-right{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem;border:1px solid var(--border-o);}
+.cat-hq{font-family:'Playfair Display',serif;font-size:7rem;font-weight:900;font-style:italic;color:rgba(201,74,26,0.15);line-height:1;margin-bottom:1rem;}
+.cat-tagline{font-family:'Playfair Display',serif;font-size:1.6rem;font-style:italic;color:white;margin-bottom:2rem;}
+.cat-stats{display:flex;gap:3rem;justify-content:center;margin-bottom:2rem;}
+.cs-n{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--orange);display:block;font-style:italic;}
+.cs-l{font-size:0.65rem;color:var(--muted);letter-spacing:1px;}
+
+/* GALLERY */
+.gallery{background:var(--black);padding:8rem 6%;}
+.gallery-head{text-align:center;margin-bottom:4rem;}
+.gallery-head h2{font-family:'Playfair Display',serif;font-size:clamp(3rem,6vw,5.5rem);font-weight:900;line-height:1;}
+.gallery-head h2 span{color:var(--orange);font-style:italic;}
+.gallery-grid{
+  max-width:1160px;margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:300px 260px;
+  gap:8px;
+}
+.gi{overflow:hidden;position:relative;}
+.gi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);}
+.gi:hover img{transform:scale(1.07);}
+.gi::after{content:'';position:absolute;inset:0;background:rgba(201,74,26,0);transition:background 0.3s;}
+.gi:hover::after{background:rgba(201,74,26,0.08);}
+
+/* CONTACT */
+.contact{background:var(--black2);padding:8rem 6%;}
+.contact-head{text-align:center;margin-bottom:5rem;}
+.contact-head h2{font-family:'Playfair Display',serif;font-size:clamp(3rem,6vw,5.5rem);font-weight:900;line-height:1;}
+.contact-head h2 span{color:var(--orange);font-style:italic;}
+.contact-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:start;}
+.contact-info{display:flex;flex-direction:column;gap:1rem;}
+.cinfo-item{
+  display:flex;align-items:flex-start;gap:1rem;
+  padding:1.2rem 1.4rem;
+  border:1px solid var(--border);
+  transition:border-color 0.3s;
+}
+.cinfo-item:hover{border-color:var(--border-o);}
+.cinfo-icon{
+  width:40px;height:40px;border-radius:8px;
+  background:rgba(201,74,26,0.12);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;
+}
+.cinfo-label{font-size:0.6rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--orange);font-weight:600;margin-bottom:4px;display:block;}
+.cinfo-val{font-size:0.9rem;color:rgba(255,255,255,0.8);font-weight:300;line-height:1.6;}
+.cinfo-val a{color:rgba(255,255,255,0.8);text-decoration:none;}
+.contact-note{font-size:0.82rem;color:var(--muted);font-weight:300;line-height:1.8;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);}
+
+/* FORM */
+.contact-form{}
+.fg{margin-bottom:1.2rem;}
+.fg label{display:block;font-size:0.62rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:0.6rem;}
+.fg input,.fg textarea{
+  width:100%;background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  padding:13px 16px;
+  font-family:'Barlow',sans-serif;font-size:0.9rem;
+  color:white;outline:none;border-radius:4px;
+  transition:border-color 0.2s;
+}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--muted2);}
+.fg input:focus,.fg textarea:focus{border-color:var(--orange);}
+.fg textarea{min-height:130px;resize:none;}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.form-submit{
+  width:100%;padding:14px;
+  background:var(--orange);color:white;
+  border:none;border-radius:50px;
+  font-family:'Barlow',sans-serif;
+  font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;
+  cursor:pointer;transition:background 0.2s;margin-top:0.5rem;
+}
+.form-submit:hover{background:var(--orange2);}
+
+/* FOOTER */
+footer{background:var(--black3);border-top:1px solid var(--border);padding:5rem 6% 2.5rem;}
+.footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:5rem;margin-bottom:4rem;}
+.fb .logo{margin-bottom:1.2rem;display:block;}
+.fb p{color:var(--muted);font-size:0.83rem;font-weight:300;line-height:1.9;max-width:260px;}
+.fc-title{font-size:0.6rem;letter-spacing:3px;text-transform:uppercase;color:var(--orange);font-weight:600;margin-bottom:1.2rem;display:block;}
+.fc a,.fc p{font-size:0.85rem;color:var(--muted);text-decoration:none;display:block;line-height:2.1;transition:color 0.2s;}
+.fc a:hover{color:white;}
+.fc .hl{color:var(--orange2);}
+.footer-bottom{max-width:1100px;margin:0 auto;padding-top:2.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.footer-bottom p{color:var(--muted2);font-size:0.73rem;}
+.footer-bottom-links{display:flex;gap:2rem;list-style:none;}
+.footer-bottom-links a{color:var(--muted2);text-decoration:none;font-size:0.65rem;letter-spacing:1.5px;text-transform:uppercase;transition:color 0.2s;}
+.footer-bottom-links a:hover{color:var(--orange);}
+
+/* REVEAL */
+.rev{opacity:0;transform:translateY(28px);transition:opacity 0.85s cubic-bezier(0.16,1,0.3,1),transform 0.85s cubic-bezier(0.16,1,0.3,1);}
+.rev.in{opacity:1;transform:translateY(0);}
+.d1{transition-delay:0.12s;}.d2{transition-delay:0.22s;}.d3{transition-delay:0.32s;}
+
+/* MOBILE */
+@media(max-width:960px){
+  .nav-links{display:none;}
+  .about-inner,.catering-inner,.contact-inner,.footer-inner{grid-template-columns:1fr;gap:3rem;}
+  .about-img-badge{display:none;}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:220px;}
+  .fg-row{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;gap:1.2rem;text-align:center;}
+  .menu-tabs{gap:0.4rem;}
+}
+@media(max-width:600px){
+  .gallery-grid{grid-template-columns:1fr;}
+  .stats{gap:2rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">
+    <span class="logo-hq">HQ</span>
+    <span class="logo-southern">Southern</span>
+    <span class="logo-bbq">BBQ</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#catering">Catering</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Order Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Wyoming's Finest</span>
+    <h1>Real Smoke.<br><span>Real Flavor.</span></h1>
+    <p class="hero-sub">Slow-smoked Southern BBQ in the heart of Wyoming. Every bite tells a story.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-w">View Menu</a>
+      <a href="#contact" class="btn-o">Order Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="rev">
+      <span class="eyebrow">Our Story</span>
+      <h2>Smoked Low & Slow<br><span>Since Day One</span></h2>
+      <p>At HQ Southern BBQ, we believe great barbecue can't be rushed. Every cut is hand-selected, dry-rubbed with our signature blend of spices, and smoked over real post oak for up to 14 hours until it reaches perfection.</p>
+      <p>Born from a deep respect for authentic Southern BBQ traditions and the rugged spirit of Wyoming, we source our ingredients locally whenever possible — from ranch-raised beef to farm-fresh produce. No shortcuts. No compromises. Just bold, honest flavors that speak for themselves.</p>
+      <p>Whether you're a lifelong BBQ devotee or tasting real pit-smoked meat for the first time, pull up a chair. You're family now.</p>
+      <div class="stats">
+        <div><span class="stat-n">14+</span><span class="stat-l">Hours Smoked</span></div>
+        <div><span class="stat-n">100%</span><span class="stat-l">Post Oak Wood</span></div>
+        <div><span class="stat-n">Local</span><span class="stat-l">Wyoming Sourced</span></div>
+      </div>
+    </div>
+    <div class="about-img-wrap rev d1">
+      <img class="about-img-main" src="https://images.unsplash.com/photo-1544025162-d76538485dc6?w=900&q=90" alt="Smoked ribs at HQ Southern BBQ">
+      <div class="about-img-badge">
+        <span class="badge-num">WY</span>
+        <span class="badge-txt">Wyoming's<br>Finest BBQ</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="menu-head rev">
+    <div class="menu-head-eyebrow">The Spread</div>
+    <h2>Signature <span>Menu</span></h2>
+  </div>
+  <div class="menu-tabs rev">
+    <button class="tab active" onclick="switchTab('meats',this)"><span>01</span>Smoked Meats</button>
+    <button class="tab" onclick="switchTab('sandwiches',this)"><span>02</span>Sandwiches</button>
+    <button class="tab" onclick="switchTab('sides',this)"><span>03</span>Sides</button>
+    <button class="tab" onclick="switchTab('drinks',this)"><span>04</span>Drinks</button>
+  </div>
+
+  <div id="meats" class="menu-panel active rev">
+    <div class="mitem"><div class="mi-left"><span class="mi-num">01</span><div class="mi-info"><div class="mi-name">Beef Brisket</div><div class="mi-desc">14-hour post oak smoked, hand-trimmed</div></div></div><div class="mi-price">$18</div></div>
+    <div class="mitem"><div class="mi-left"><span class="mi-num">02</span><div class="mi-info"><div class="mi-name">Baby Back Ribs</div><div class="mi-desc">Fall-off-the-bone, dry-rubbed</div></div></div><div class="mi-price">$22</div></div>
+    <div class="mitem"><div class="mi-left"><span class="mi-num">03</span><div class="mi-info"><div class="mi-name">Pulled Pork</div><div class="mi-desc">Slow-smoked shoulder, hand-pulled</div></div></div><div class="mi-price">$15</div></div>
+    <div class="mitem"><div class="mi-left"><span class="mi-num">04</span><div class="mi-info"><div class="mi-name">Smoked Chicken</div><div class="mi-desc">Whole bird, herb-brined</div></div></div><div class="mi-price">$16</div></div>
+    <div class="mitem"><div class="mi-left"><span class="mi-num">05</span><div class="mi-info"><div class="mi-name">Burnt Ends</div><div class="mi-desc">Caramelized brisket point, pitmaster's choice</div></div></div><div class="mi-price">$20</div></div>
+  </div>
+
+  <div id="sandwiches" class="menu-panel">
+    <div class="mitem"><div class="mi-left"><span class="mi-num">01</span><div class="mi-info"><div class="mi-name">Brisket Sandwich</div><div class="mi-desc">Sliced brisket, pickles, onion, brioche bun</div></div></div><div class="mi-price">$14</div></div>
+    <div class="mitem"><div class="mi-left"><span class="mi-num">02</span><div class="mi-info"><div class="mi-name">Pulled Pork Sandwich</div><div class="mi-desc">House slaw, BBQ sauce, toasted bun</div></div></div><div class="mi-price">$12</div></div>
+    <div class="mitem"><div class="mi-left"><span class="mi-num">03</span><div class="mi-info"><div class="mi-name">BBQ Chicken Sandwich</div><div class="mi-desc">Smoked chicken, jalapeño slaw, pickles</div></div></div><div class="mi-price">$13</div></div>
+    <div class="mitem"><div class="mi-left"><span class="mi-num">04</span><div class="mi-info"><div class="mi-name">Burnt Ends Sandwich</div><div class="mi-desc">Caramelized ends, house sauce, brioche</div></div></div><div class="mi-price">$15</div></div>
+  </div>
+
+  <div id="sides" class="menu-panel">
+    <div class="mitem"><div class="mi-left"><span class="mi-num">01</span><div class="mi-info"><div class="mi-name">Mac & Cheese</div><div class="mi-desc">Three-cheese blend, smoked breadcrumb crust</div></div></div><div class="mi-price">$5</div></div>
+    <div class="mitem"><div class="mi-left"><span class="mi-num">02</span><div class="mi-info"><div class="mi-name">Baked Beans</div><div class="mi-desc">Slow-cooked with burnt ends and molasses</div></div></div><div class="mi-price">$4</div></div>
+    <div class="mitem"><div class="mi-left"><span class="mi-num">03</span><div class="mi-info"><div class="mi-name">Cornbread</div><div class="mi-desc">Skillet-baked, honey butter</div></div></div><div class="mi-price">$3</div></div>
+    <div class="mitem"><div class="mi-left"><span class="mi-num">04</span><div class="mi-info"><div class="mi-name">Coleslaw</div><div class="mi-desc">Creamy house dressing, fresh cabbage</div></div></div><div class="mi-price">$4</div></div>
+    <div class="mitem"><div class="mi-left"><span class="mi-num">05</span><div class="mi-info"><div class="mi-name">Potato Salad</div><div class="mi-desc">Southern-style, mustard base</div></div></div><div class="mi-price">$4</div></div>
+  </div>
+
+  <div id="drinks" class="menu-panel">
+    <div class="mitem"><div class="mi-left"><span class="mi-num">01</span><div class="mi-info"><div class="mi-name">Sweet Tea</div><div class="mi-desc">House-brewed, fresh-squeezed lemon</div></div></div><div class="mi-price">$3</div></div>
+    <div class="mitem"><div class="mi-left"><span class="mi-num">02</span><div class="mi-info"><div class="mi-name">Lemonade</div><div class="mi-desc">Fresh-squeezed, sweetened or unsweet</div></div></div><div class="mi-price">$3</div></div>
+    <div class="mitem"><div class="mi-left"><span class="mi-num">03</span><div class="mi-info"><div class="mi-name">Sodas</div><div class="mi-desc">Coke, Diet Coke, Sprite, Dr Pepper</div></div></div><div class="mi-price">$2</div></div>
+    <div class="mitem"><div class="mi-left"><span class="mi-num">04</span><div class="mi-info"><div class="mi-name">Water</div><div class="mi-desc">Still or sparkling</div></div></div><div class="mi-price">$1</div></div>
+  </div>
+</section>
+
+<!-- CATERING -->
+<section class="catering" id="catering">
+  <div class="catering-inner">
+    <div class="rev">
+      <span class="eyebrow">Catering</span>
+      <h2 class="cat-left"><div style="font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5vw,4.5rem);font-weight:900;line-height:1.0;margin-bottom:1.5rem;">Feed the <span style="color:var(--orange);font-style:italic;">Crowd</span></div></h2>
+      <p style="color:var(--muted);line-height:1.95;font-size:0.92rem;font-weight:300;margin-bottom:2rem;">From intimate backyard gatherings to grand weddings and corporate events, we bring the full HQ experience to you. Our catering team handles everything — you just show up hungry.</p>
+      <div class="cat-items">
+        <div class="cat-item"><div class="cat-icon">👥</div><div><div class="cat-item-name">Corporate Events</div><div class="cat-item-desc">Team lunches to company-wide celebrations</div></div></div>
+        <div class="cat-item"><div class="cat-icon">💍</div><div><div class="cat-item-name">Weddings</div><div class="cat-item-desc">Make your big day unforgettable</div></div></div>
+        <div class="cat-item"><div class="cat-icon">🍖</div><div><div class="cat-item-name">Family Gatherings</div><div class="cat-item-desc">Reunions, birthdays, holidays</div></div></div>
+      </div>
+      <a href="#contact" class="btn-o" style="display:inline-block;margin-top:0.5rem;">Get a Quote</a>
+    </div>
+    <div class="cat-right rev d1">
+      <div class="cat-hq">HQ</div>
+      <div class="cat-tagline">Let Us Handle It</div>
+      <p style="color:var(--muted);font-size:0.85rem;font-weight:300;line-height:1.8;margin-bottom:2rem;">Custom menus, full-service setup, and the same pit-smoked quality we serve in our restaurant — delivered wherever you need it.</p>
+      <div class="cat-stats">
+        <div><span class="cs-n">50+</span><span class="cs-l">Min. Guests</span></div>
+        <div><span class="cs-n">500+</span><span class="cs-l">Events Catered</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-head rev">
+    <div class="menu-head-eyebrow" style="display:inline-flex;align-items:center;gap:1rem;font-size:0.62rem;letter-spacing:4px;text-transform:uppercase;color:var(--orange);font-weight:600;margin-bottom:1.2rem;">
+      <span style="width:32px;height:1.5px;background:var(--orange);display:block;opacity:0.7;"></span>
+      From the Pit
+      <span style="width:32px;height:1.5px;background:var(--orange);display:block;opacity:0.7;"></span>
+    </div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(3rem,6vw,5.5rem);font-weight:900;line-height:1;">The <span style="color:var(--orange);font-style:italic;">Gallery</span></h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gi rev"><img src="https://images.unsplash.com/photo-1558030006-450675393462?w=800&q=90" alt="Smoked brisket"></div>
+    <div class="gi rev d1"><img src="https://images.unsplash.com/photo-1544025162-d76538485dc6?w=800&q=90" alt="BBQ spread"></div>
+    <div class="gi rev d2"><img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=800&q=90" alt="Fire and smoke"></div>
+    <div class="gi rev d1"><img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=800&q=90" alt="Pulled pork"></div>
+    <div class="gi rev d2"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=90" alt="Wood smoke"></div>
+    <div class="gi rev d3"><img src="https://images.unsplash.com/photo-1606728035253-49e8a23146de?w=800&q=90" alt="Smoked chicken"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-head rev">
+    <div style="display:inline-flex;align-items:center;gap:1rem;font-size:0.62rem;letter-spacing:4px;text-transform:uppercase;color:var(--orange);font-weight:600;margin-bottom:1.2rem;">
+      <span style="width:32px;height:1.5px;background:var(--orange);display:block;opacity:0.7;"></span>
+      Reach Out
+      <span style="width:32px;height:1.5px;background:var(--orange);display:block;opacity:0.7;"></span>
+    </div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(3rem,6vw,5.5rem);font-weight:900;line-height:1;">Get in <span style="color:var(--orange);font-style:italic;">Touch</span></h2>
+  </div>
+  <div class="contact-inner">
+    <div class="rev">
+      <div class="contact-info">
+        <div class="cinfo-item"><div class="cinfo-icon">📍</div><div><span class="cinfo-label">Address</span><div class="cinfo-val">123 Main Street<br>Cheyenne, WY 82001</div></div></div>
+        <div class="cinfo-item"><div class="cinfo-icon">📞</div><div><span class="cinfo-label">Phone</span><div class="cinfo-val"><a href="tel:13075550182">(307) 555-0182</a></div></div></div>
+        <div class="cinfo-item"><div class="cinfo-icon">✉️</div><div><span class="cinfo-label">Email</span><div class="cinfo-val"><a href="mailto:hello@hqsouthernbbq.com">hello@hqsouthernbbq.com</a></div></div></div>
+        <div class="cinfo-item"><div class="cinfo-icon">🕐</div><div><span class="cinfo-label">Hours</span><div class="cinfo-val">Mon – Sun: 11:00 AM – 9:00 PM</div></div></div>
+      </div>
+      <p class="contact-note">Whether you're looking to dine in, order takeout, or book us for your next event — we'd love to hear from you. Fill out the form and we'll get back to you within 24 hours.</p>
+    </div>
+    <div class="rev d1">
+      <form action="https://formspree.io/f/mqewowyy" method="POST">
+        <div class="fg-row">
+          <div class="fg"><label>Name</label><input type="text" name="name" placeholder="Your name" required></div>
+          <div class="fg"><label>Email</label><input type="email" name="email" placeholder="you@email.com" required></div>
+        </div>
+        <div class="fg"><label>Phone</label><input type="tel" name="phone" placeholder="(307) 555-0000"></div>
+        <div class="fg"><label>Message</label><textarea name="message" placeholder="Tell us about your event, order, or question..."></textarea></div>
+        <input type="hidden" name="_subject" value="New message — HQ Southern BBQ">
+        <button type="submit" class="form-submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="fb">
+      <a href="#" class="logo">
+        <span class="logo-hq">HQ</span>
+        <span class="logo-southern">Southern</span>
+        <span class="logo-bbq">BBQ</span>
+      </a>
+      <p>Authentic slow-smoked Southern BBQ in the heart of Wyoming. Real smoke. Real flavor. Every single day.</p>
+    </div>
+    <div class="fc">
+      <span class="fc-title">Quick Links</span>
+      <a href="#menu">Menu</a>
+      <a href="#catering">Catering</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="fc">
+      <span class="fc-title">Visit Us</span>
+      <p>123 Main Street<br>Cheyenne, WY 82001</p>
+      <a href="tel:13075550182">(307) 555-0182</a>
+      <a href="mailto:hello@hqsouthernbbq.com">hello@hqsouthernbbq.com</a>
+      <p class="hl" style="margin-top:0.5rem;">Open Daily 11:00 AM – 9:00 PM</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 HQ Southern BBQ. All rights reserved.</p>
+    <ul class="footer-bottom-links">
+      <li><a href="#">Privacy Policy</a></li>
+      <li><a href="#">Terms of Service</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+// Nav scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>50);
+});
+
+// Menu tabs
+function switchTab(id,btn){
+  document.querySelectorAll('.menu-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// Reveal
+const obs=new IntersectionObserver(e=>{
+  e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('in');});
+},{threshold:0.08});
+document.querySelectorAll('.rev').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
